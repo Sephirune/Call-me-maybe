@@ -1,18 +1,24 @@
-from pydantic import Basemodel
+from pydantic import BaseModel, ConfigDict
 
 
-class Paramfunc(Basemodel):
+class Paramfunc(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     type: str
 
 
-class FunctionDef(Basemodel):
+class FunctionDef(BaseModel):
+    def_config = ConfigDict(extra="forbid")
+
     name: str
-    definition: str
+    description: str
     parameters: dict[str, Paramfunc]
-    val_ret: Paramfunc
+    returns: Paramfunc
 
 
-class FunctionCall(Basemodel):
-    promt: str
+class FunctionCall(BaseModel):
+    call_config = ConfigDict(extra="forbid")
+
+    prompt: str
     fn_name: str
     args: dict
