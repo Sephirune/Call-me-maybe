@@ -1,9 +1,9 @@
 import json
-from pydantic import ValidationError, model_validate
-from .models import FunctionDef
+from models import FunctionDef
+from pathlib import Path
 
 
-def load_prompts(path: str) -> list[str]:
+def load_prompts(path: Path) -> list[str]:
     """Loads the list of language prompts."""
     try:
         with open(path, 'r', encoding="utf-8") as f:
@@ -19,7 +19,7 @@ def load_prompts(path: str) -> list[str]:
     return []
 
 
-def load_definitions(path: str) -> list[FunctionDef]:
+def load_definitions(path: Path) -> list[FunctionDef]:
     """Loads the list of definitions prompts."""
     try:
         with open(path, 'r', encoding="utf-8") as f:

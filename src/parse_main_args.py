@@ -1,6 +1,6 @@
 import argparse
 from pathlib import Path
-from .parse_JSON import load_prompts, load_definitions
+from parse_JSON import load_prompts, load_definitions
 from models import FunctionDef
 
 
