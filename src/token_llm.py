@@ -1,7 +1,8 @@
 from llm_sdk import Small_LLM_Model
 import numpy as np
 from argument import validate_number
-
+from models import FunctionDef, ParamFunc
+import json
 
 def get_valid_tokens(
     current_prefix: str,
@@ -62,3 +63,48 @@ def generate_function_name(
         context_ids.append(next_token)
 
     return current_prefix
+
+
+def generate_number(
+    context_ids: list[int],
+    vocab: dict[str, int],
+    model: Small_LLM_Model
+) -> float:
+    current_value = ""
+    max_tokens = 0
+    id_to_token = {v: k for k, v in vocab.items()}
+
+    while max_tokens <= 15:
+        valid = get_valid_number_token(current_value, vocab)
+        if not valid:
+            break
+        logits = model.get_logits_from_input_ids(context_ids)
+        logits_array = np.array(logits, dtype=float)
+        mask = np.full_like(logits_array, -np.inf)
+        choice = np.argmax(logits)
+        max_tokens += 1
+
+        if any(i.isdigit()for i in current_value) and choice not in valid:
+            break
+        for i in valid:
+            mask[i] = logits[i]
+
+        biggest_logit = int(np.argmax(mask))
+        next_token = biggest_logit
+        current_value += id_to_token[next_token]
+        context_ids.append(next_token)
+
+    return float(current_value)
+
+
+model = Small_LLM_Model()
+context_ids = model.encode('Generate arguments: ').tolist()[0]
+fd = FunctionDef(name="fn_add_numbers", description="Add two numbers",
+                 parameters={"a": ParamFunc(type="number"), "b": ParamFunc(type="number")},
+                 returns=ParamFunc(type="number"))
+vocab_path = model.get_path_to_vocab_file()
+with open(vocab_path, 'r') as f:
+    vocab = json.load(f)
+result = generate_number(context_ids, vocab, model)
+print(result)
+print(model.decode(context_ids))

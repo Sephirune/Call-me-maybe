@@ -1,6 +1,5 @@
 from llm_sdk import Small_LLM_Model
-from models import FunctionDef, ParamFunc
-import json
+from models import FunctionDef
 
 
 def append_text(context_ids: list[int],
@@ -15,7 +14,6 @@ def append_text(context_ids: list[int],
 def generate_arguments(
     context_ids: list[int],
     function_def: FunctionDef,
-    vocab:  dict[str, int],
     model: Small_LLM_Model
 ) -> dict:  # la estructura es {nombre_param: ParamFunc}
     result: dict = {}
@@ -60,11 +58,6 @@ def validate_number(s: str) -> bool:
     return True
 
 
-def generate_number(
-        current_value: str,
-        vocab: dict[str, int]
-    ) -> list[int]:
-    
 
 """model = Small_LLM_Model()
 context_ids = model.encode('Generate arguments: ').tolist()[0]
