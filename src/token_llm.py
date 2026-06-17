@@ -1,5 +1,6 @@
 from llm_sdk import Small_LLM_Model
 import numpy as np
+from argument import validate_number
 
 
 def get_valid_tokens(
@@ -16,6 +17,21 @@ def get_valid_tokens(
             if name.startswith(current_prefix + token_string):
                 result.append(token_id)
                 break
+
+    return result
+
+
+def get_valid_number_token(
+        current_value: str,
+        vocab: dict[str, int]
+        ) -> list[int]:
+    """Filters vocab's tokens to check if its a valid prefix"""
+    result: list[int] = []
+
+    for token_string, token_id in vocab.items():
+        vocab_value = current_value + token_string
+        if validate_number(vocab_value):
+            result.append(token_id)
 
     return result
 

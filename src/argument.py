@@ -35,7 +35,36 @@ def generate_arguments(
     return result
 
 
-def generate_number
+def validate_number(s: str) -> bool:
+    """Checks if the string is a valid number prefix."""
+    if s == "":
+        return True
+
+    if s[0] == '-':
+        s = s[1:]
+    if s == "":
+        return True
+
+    check = 0
+    previous = 0
+    for i in s:
+        if i.isdigit():
+            previous = 1
+        if i == '.':
+            check += 1
+            if check > 1 or not previous:
+                return False
+        elif not i.isdigit():
+            return False
+
+    return True
+
+
+def generate_number(
+        current_value: str,
+        vocab: dict[str, int]
+    ) -> list[int]:
+    
 
 """model = Small_LLM_Model()
 context_ids = model.encode('Generate arguments: ').tolist()[0]
