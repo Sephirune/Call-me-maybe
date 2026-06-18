@@ -1,8 +1,8 @@
 from llm_sdk import Small_LLM_Model
 import numpy as np
-from argument import validate_number
 from models import FunctionDef, ParamFunc
 import json
+
 
 def get_valid_tokens(
     current_prefix: str,
@@ -63,6 +63,31 @@ def generate_function_name(
         context_ids.append(next_token)
 
     return current_prefix
+
+
+def validate_number(s: str) -> bool:
+    """Checks if the string is a valid number prefix."""
+    if s == "":
+        return True
+
+    if s[0] == '-':
+        s = s[1:]
+    if s == "":
+        return True
+
+    check = 0
+    previous = 0
+    for i in s:
+        if i.isdigit():
+            previous = 1
+        if i == '.':
+            check += 1
+            if check > 1 or not previous:
+                return False
+        elif not i.isdigit():
+            return False
+
+    return True
 
 
 def generate_number(

@@ -1,5 +1,6 @@
 from llm_sdk import Small_LLM_Model
 from models import FunctionDef
+from token_llm import generate_number
 
 
 def append_text(context_ids: list[int],
@@ -14,16 +15,20 @@ def append_text(context_ids: list[int],
 def generate_arguments(
     context_ids: list[int],
     function_def: FunctionDef,
+    vocab: dict[str, int],
     model: Small_LLM_Model
 ) -> dict:  # la estructura es {nombre_param: ParamFunc}
     result: dict = {}
     params = list(function_def.parameters.items())
-    value: dict = 0
     total = len(function_def.parameters.items())
 
     append_text(context_ids, "{", model)
-    for i, param_name in enumerate(params):
+    for i, (param_name, param_def) in enumerate(params):  #Param_name must be unpacked to be a tuple
         append_text(context_ids, f'"{param_name}": ', model)
+        if param_def.type == "number":
+            value = generate_number(context_ids, vocab, model)
+        else:
+            value = 0
 
         result[param_name] = value
         if i != total - 1:
@@ -33,40 +38,17 @@ def generate_arguments(
     return result
 
 
-def validate_number(s: str) -> bool:
-    """Checks if the string is a valid number prefix."""
-    if s == "":
-        return True
-
-    if s[0] == '-':
-        s = s[1:]
-    if s == "":
-        return True
-
-    check = 0
-    previous = 0
-    for i in s:
-        if i.isdigit():
-            previous = 1
-        if i == '.':
-            check += 1
-            if check > 1 or not previous:
-                return False
-        elif not i.isdigit():
-            return False
-
-    return True
 
 
-
-"""model = Small_LLM_Model()
-context_ids = model.encode('Generate arguments: ').tolist()[0]
-fd = FunctionDef(name="fn_add_numbers", description="Add two numbers",
-                 parameters={"a": ParamFunc(type="number"), "b": ParamFunc(type="number")},
-                 returns=ParamFunc(type="number"))
-vocab_path = model.get_path_to_vocab_file()
-with open(vocab_path, 'r') as f:
-    vocab = json.load(f)
-result = generate_arguments(context_ids, fd, vocab, model)
-print(result)
-print(model.decode(context_ids))"""
+"""if __name__ == "__main__":
+    model = Small_LLM_Model()
+    context_ids = model.encode('Generate arguments: ').tolist()[0]
+    fd = FunctionDef(name="fn_add_numbers", description="Add two numbers",
+                    parameters={"a": ParamFunc(type="number"), "b": ParamFunc(type="number")},
+                    returns=ParamFunc(type="number"))
+    vocab_path = model.get_path_to_vocab_file()
+    with open(vocab_path, 'r') as f:
+        vocab = json.load(f)
+    result = generate_arguments(context_ids, fd, vocab, model)
+    print(result)
+    print(model.decode(context_ids))"""
