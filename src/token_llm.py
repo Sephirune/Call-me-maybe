@@ -37,19 +37,19 @@ def get_valid_number_token(
     return result
 
 
-def generate_function_name(
+def generate_from_options(
     context_ids: list[int],
-    function_names: list[str],
+    options: list[str],
     vocab: dict[str, int],
     model: Small_LLM_Model
 ) -> str:
-    """Generates the function name using the LLM until
+    """Generates the function name or booleans using the LLM until
     the prefix it's valid"""
     current_prefix = ""
     id_to_token = {v: k for k, v in vocab.items()}
 
-    while current_prefix not in function_names:
-        valid_ids = get_valid_tokens(current_prefix, function_names, vocab)
+    while current_prefix not in options:
+        valid_ids = get_valid_tokens(current_prefix, options, vocab)
         logits = model.get_logits_from_input_ids(context_ids)
         logits_array = np.array(logits, dtype=float)
         mask = np.full_like(logits_array, -np.inf)
@@ -120,6 +120,9 @@ def generate_number(
         context_ids.append(next_token)
 
     return float(current_value)
+
+
+def generate_boolean
 
 
 model = Small_LLM_Model()

@@ -1,6 +1,6 @@
 from llm_sdk import Small_LLM_Model
 from models import FunctionDef
-from token_llm import generate_number
+from token_llm import generate_number, generate_from_options
 
 
 def append_text(context_ids: list[int],
@@ -17,7 +17,7 @@ def generate_arguments(
     function_def: FunctionDef,
     vocab: dict[str, int],
     model: Small_LLM_Model
-) -> dict:  # la estructura es {nombre_param: ParamFunc}
+) -> dict:  # the structure is: {param_name: ParamFunc}
     result: dict = {}
     params = list(function_def.parameters.items())
     total = len(function_def.parameters.items())
@@ -25,8 +25,13 @@ def generate_arguments(
     append_text(context_ids, "{", model)
     for i, (param_name, param_def) in enumerate(params):  #Param_name must be unpacked to be a tuple
         append_text(context_ids, f'"{param_name}": ', model)
+
         if param_def.type == "number":
             value = generate_number(context_ids, vocab, model)
+        elif param_def.type == "boolean":
+            str_bool = generate_from_options(context_ids, ["true", "false"],
+                                             vocab, model)
+            value = (str_bool == "true")
         else:
             value = 0
 
