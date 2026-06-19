@@ -145,7 +145,9 @@ def generate_string(
         token_str = id_to_token[next_token]
         max_tokens += 1
 
-        if token_str == '"':
+        if '"' in token_str:
+            string_value += token_str[:token_str.index('"')]
+            context_ids.append(next_token)
             break
         else:
             string_value += token_str
@@ -158,12 +160,15 @@ def generate_string(
 
 model = Small_LLM_Model()
 context_ids = model.encode('Generate arguments: ').tolist()[0]
-fd = FunctionDef(name="fn_add_numbers", description="Add two numbers",
-                 parameters={"a": ParamFunc(type="number"), "b": ParamFunc(type="number")},
-                 returns=ParamFunc(type="number"))
 vocab_path = model.get_path_to_vocab_file()
 with open(vocab_path, 'r') as f:
     vocab = json.load(f)
-result = generate_number(context_ids, vocab, model)
-print(result)
 print(model.decode(context_ids))
+prompt = 'Given the function fn_greet(name: string), for the request "Greet shrek", the arguments are: {"name": "'
+context_ids = model.encode(prompt).tolist()[0]
+result = generate_string(context_ids, vocab, model)
+print(result)
+id_to_token = {v: k for k, v in vocab.items()}
+# busca qué tokens contienen comillas
+quote_tokens = {k: v for k, v in vocab.items() if '"' in k}
+print(list(quote_tokens.items())[:20])
