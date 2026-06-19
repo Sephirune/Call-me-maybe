@@ -1,6 +1,6 @@
 from llm_sdk import Small_LLM_Model
 from models import FunctionDef
-from token_llm import generate_number, generate_from_options
+from token_llm import generate_number, generate_from_options, generate_string
 
 
 def append_text(context_ids: list[int],
@@ -27,13 +27,18 @@ def generate_arguments(
         append_text(context_ids, f'"{param_name}": ', model)
 
         if param_def.type == "number":
-            value = generate_number(context_ids, vocab, model)
+            value: float = generate_number(context_ids, vocab, model)
         elif param_def.type == "boolean":
-            str_bool = generate_from_options(context_ids, ["true", "false"],
-                                             vocab, model)
-            value = (str_bool == "true")
+            str_bool: str = generate_from_options(context_ids,
+                                                  ["true", "false"], vocab,
+                                                  model)
+            value: bool = (str_bool == "true")
+        elif param_def.type == "string":
+            value_str: str = generate_string(context_ids, vocab, model)
+            append_text(context_ids, '"', model)
+            value: str = value_str
         else:
-            value = 0
+            value: int = 0
 
         result[param_name] = value
         if i != total - 1:

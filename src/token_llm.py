@@ -99,7 +99,7 @@ def generate_number(
     max_tokens = 0
     id_to_token = {v: k for k, v in vocab.items()}
 
-    while max_tokens <= 15:
+    while max_tokens <= 20:
         valid = get_valid_number_token(current_value, vocab)
         if not valid:
             break
@@ -122,7 +122,38 @@ def generate_number(
     return float(current_value)
 
 
-def generate_boolean
+def close_quote_token(token_id: int, id_to_token: dict[int, str]) -> bool:
+    """Method to identify the closing quote to stop the generation of tokens."""
+    return id_to_token[token_id] == '"'
+
+
+def generate_string(
+    context_ids: list[int],
+    vocab: dict[str, int],
+    model: Small_LLM_Model
+) -> str:
+    """Generates string tokens until a closing quote is detected."""
+    string_value = ""
+    id_to_token = {v: k for k, v in vocab.items()}
+    max_tokens = 0
+
+    while max_tokens <= 20:
+        logits = model.get_logits_from_input_ids(context_ids)
+        # Mask not needed because almost everything is valid
+        choice = np.argmax(logits)
+        next_token = choice
+        token_str = id_to_token[next_token]
+        max_tokens += 1
+
+        if token_str == '"':
+            break
+        else:
+            string_value += token_str
+            context_ids.append(next_token)
+
+    return string_value
+
+
 
 
 model = Small_LLM_Model()
