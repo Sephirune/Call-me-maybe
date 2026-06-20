@@ -158,7 +158,7 @@ def generate_string(
 
 
 
-model = Small_LLM_Model()
+"""model = Small_LLM_Model()
 context_ids = model.encode('Generate arguments: ').tolist()[0]
 vocab_path = model.get_path_to_vocab_file()
 with open(vocab_path, 'r') as f:
@@ -171,4 +171,4 @@ print(result)
 id_to_token = {v: k for k, v in vocab.items()}
 # busca qué tokens contienen comillas
 quote_tokens = {k: v for k, v in vocab.items() if '"' in k}
-print(list(quote_tokens.items())[:20])
+print(list(quote_tokens.items())[:20])"""
