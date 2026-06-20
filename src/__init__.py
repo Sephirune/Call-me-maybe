@@ -1,10 +1,9 @@
 from .parse_main_args import parse_main
-from .parse_JSON import load_prompts 
-from models import FunctionDef, FunctionCall
+from .models import FunctionDef, FunctionCall
 from llm_sdk import Small_LLM_Model
 import json
-from token_llm import generate_from_options
-from argument import append_text, generate_arguments
+from .token_llm import generate_from_options
+from .argument import append_text, generate_arguments
 
 
 def build_prompt(prompt: str, definitions: list[FunctionDef]) -> str:

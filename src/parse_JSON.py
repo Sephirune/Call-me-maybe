@@ -1,5 +1,5 @@
 import json
-from models import FunctionDef
+from .models import FunctionDef
 from pathlib import Path
 
 

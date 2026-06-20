@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
-from parse_JSON import load_prompts, load_definitions
-from models import FunctionDef
+from .parse_JSON import load_prompts, load_definitions
+from .models import FunctionDef
 
 
 def parse_main() -> tuple[list[str], list[FunctionDef], Path]:

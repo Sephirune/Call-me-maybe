@@ -1,6 +1,6 @@
 from llm_sdk import Small_LLM_Model
-from models import FunctionDef
-from token_llm import generate_number, generate_from_options, generate_string
+from .models import FunctionDef
+from .token_llm import generate_number, generate_from_options, generate_string
 from typing import Any
 
 
