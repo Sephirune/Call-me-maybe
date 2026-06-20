@@ -41,3 +41,7 @@ def main() -> None:
 
     with open(output_path, "w") as f:
         json.dump([r.model_dump() for r in results], f, indent=4) # must convert result into a pydantinc valid format
+
+
+if __name__ == "__main__":
+    main()
