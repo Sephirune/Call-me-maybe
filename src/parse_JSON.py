@@ -16,7 +16,7 @@ def load_prompts(path: Path) -> list[str]:
         print(f"Error: file not found at {path}")
     except json.JSONDecodeError as e:
         print(f"Error: invalid JSON in {path}: {e}")
-    return []
+    return [item["prompt"] if isinstance(item, dict) else str(item) for item in data]
 
 
 def load_definitions(path: Path) -> list[FunctionDef]:

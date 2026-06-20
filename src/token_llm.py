@@ -131,9 +131,9 @@ def generate_string(
     model: Small_LLM_Model
 ) -> str:
     """Generates string tokens until a closing quote is detected."""
-    string_value = ""
     id_to_token = {v: k for k, v in vocab.items()}
     max_tokens = 0
+    generated_ids: list[int] = []
 
     while max_tokens <= 20:
         logits = model.get_logits_from_input_ids(context_ids)
@@ -144,29 +144,10 @@ def generate_string(
         max_tokens += 1
 
         if '"' in token_str:
-            string_value += token_str[:token_str.index('"')]
-            context_ids.append(next_token)
+            context_ids.append(choice)
             break
         else:
-            string_value += token_str
-            context_ids.append(next_token)
+            generated_ids.append(choice)
+            context_ids.append(choice)
 
-    return string_value
-
-
-
-
-"""model = Small_LLM_Model()
-context_ids = model.encode('Generate arguments: ').tolist()[0]
-vocab_path = model.get_path_to_vocab_file()
-with open(vocab_path, 'r') as f:
-    vocab = json.load(f)
-print(model.decode(context_ids))
-prompt = 'Given the function fn_greet(name: string), for the request "Greet shrek", the arguments are: {"name": "'
-context_ids = model.encode(prompt).tolist()[0]
-result = generate_string(context_ids, vocab, model)
-print(result)
-id_to_token = {v: k for k, v in vocab.items()}
-# busca qué tokens contienen comillas
-quote_tokens = {k: v for k, v in vocab.items() if '"' in k}
-print(list(quote_tokens.items())[:20])"""
+    return model.decode(generated_ids)
