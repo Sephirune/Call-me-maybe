@@ -13,10 +13,10 @@ def parse_main() -> tuple[list[str], list[FunctionDef], Path]:
     input_path = Path(args.input)
     if input_path.is_file():  # If it's a file, it uses the path using /
         prompt_file = input_path
-        definitions_file = input_path.parent / "function_definitions.json"
+        definitions_file = input_path.parent / "functions_definition.json"
     else:  # If it isn't, this method will search in its parent directory
         prompt_file = input_path / "function_calling_tests.json"
-        definitions_file = input_path / "function_definitions.json"
+        definitions_file = input_path / "functions_definition.json"
 
     output_path = Path(args.output)
     if output_path.suffix == '.json':

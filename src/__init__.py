@@ -39,9 +39,6 @@ def main() -> None:
         args = generate_arguments(context_ids, func_def, vocab, model)
         results.append(FunctionCall(prompt=prompt, fn_name=fn_name, args=args))
 
+    output_path.parent.mkdir(parents=True, exist_ok=True) # Creates the directory if it doesn't exists
     with open(output_path, "w") as f:
         json.dump([r.model_dump() for r in results], f, indent=4) # must convert result into a pydantinc valid format
-
-
-if __name__ == "__main__":
-    main()
