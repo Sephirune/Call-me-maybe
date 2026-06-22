@@ -30,14 +30,22 @@ def main() -> None:
     results: list = []
 
     for prompt in prompts:
-        prompt_str = build_prompt(prompt, definitions)
-        context_ids = model.encode(prompt_str).tolist()[0]
-        fn_name = generate_from_options(context_ids, function_names,
-                                        vocab, model)
-        func_def = next(i for i in definitions if i.name == fn_name)
-        append_text(context_ids, '", "arguments": ', model)
-        args = generate_arguments(context_ids, func_def, vocab, model)
-        results.append(FunctionCall(prompt=prompt, fn_name=fn_name, args=args))
+        try:
+            prompt_str = build_prompt(prompt, definitions)
+            context_ids = model.encode(prompt_str).tolist()[0]
+            fn_name = generate_from_options(context_ids, function_names,
+                                            vocab, model)
+            func_def = next((i for i in definitions if i.name == fn_name),
+                            None)
+            if func_def is None:
+                print(f"Error: function {func_def} not defined")
+                continue
+
+            append_text(context_ids, '", "arguments": ', model)
+            args = generate_arguments(context_ids, func_def, vocab, model)
+            results.append(FunctionCall(prompt=prompt, fn_name=fn_name, args=args))
+        except Exception as e:
+            print(f"Error processing {prompt}: {e}")
 
     output_path.parent.mkdir(parents=True, exist_ok=True) # Creates the directory if it doesn't exists
     with open(output_path, "w") as f:

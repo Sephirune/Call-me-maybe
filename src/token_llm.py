@@ -1,5 +1,6 @@
 from llm_sdk import Small_LLM_Model
 import numpy as np
+from typing import Any
 
 
 def get_valid_tokens(
@@ -48,6 +49,10 @@ def generate_from_options(
 
     while current_prefix not in options:
         valid_ids = get_valid_tokens(current_prefix, options, vocab)
+
+        if not valid_ids:
+            break
+
         logits = model.get_logits_from_input_ids(context_ids)
         logits_array = np.array(logits, dtype=float)
         mask = np.full_like(logits_array, -np.inf)
@@ -117,11 +122,14 @@ def generate_number(
         current_value += id_to_token[next_token]
         context_ids.append(next_token)
 
+    if not current_value or not any(i.isdigit() for i in current_value):
+        raise ValueError("Error generating number.")
     return float(current_value)
 
 
 def close_quote_token(token_id: int, id_to_token: dict[int, str]) -> bool:
-    """Method to identify the closing quote to stop the generation of tokens."""
+    """Method to identify the closing quote
+    to stop the generation of tokens."""
     return id_to_token[token_id] == '"'
 
 
@@ -138,8 +146,8 @@ def generate_string(
     while max_tokens <= 20:
         logits = model.get_logits_from_input_ids(context_ids)
         # Mask not needed because almost everything is valid
-        choice = np.argmax(logits)
-        next_token = choice
+        choice: Any = np.argmax(logits)
+        next_token: int = choice
         token_str = id_to_token[next_token]
         max_tokens += 1
 
