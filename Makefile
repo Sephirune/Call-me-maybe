@@ -9,10 +9,10 @@ run:
 	uv run python -m $(MAIN)
 
 debug:
-	uv run python -m pdb -m $(MAIN)
+	uv run python -m pdb src/__main__.py
 
 lint:
-	uv run flake8 .
+	uv run flake8 . --exclude=.venv
 	uv run mypy . \
 		--warn-return-any \
 		--warn-unused-ignores \
