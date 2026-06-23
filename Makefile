@@ -12,8 +12,9 @@ debug:
 	uv run python -m pdb src/__main__.py
 
 lint:
-	uv run flake8 . --exclude=.venv
+	uv run flake8 . --exclude=.venv,llm_sdk
 	uv run mypy . \
+		--exclude llm_sdk \
 		--warn-return-any \
 		--warn-unused-ignores \
 		--ignore-missing-imports \
