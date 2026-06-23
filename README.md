@@ -149,6 +149,29 @@ Ejemplo de salida para los prompts de prueba:
 ]
 ```
 
+Para probar el añadido extra de la generación de booleanos, basta con añadir en functions_definition.json:
+
+```{
+    "name": "fn_set_debug",
+    "description": "Enable or disable debug mode.",
+    "parameters": {
+        "enabled": {
+            "type": "boolean"
+        }
+    },
+    "returns": {
+        "type": "boolean"
+    }
+}
+```
+
+y en function_calling_tests.json:
+
+```{
+    "prompt": "Disable debug mode"
+  },
+```
+
 ## Recursos
 
 - [Documentación de la API de Anthropic](https://docs.anthropic.com)
