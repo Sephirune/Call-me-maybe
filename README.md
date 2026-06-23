@@ -26,7 +26,7 @@ make install
 
 Esto ejecuta `uv sync` e instala todas las dependencias definidas en `pyproject.toml`. El modelo se descargará automáticamente de Hugging Face la primera vez que se ejecute el programa (~1.5GB).
 
-Como en los  ordenadores de  42 no hay espacio suficiente, hay que ridirigir el caché.
+Como en los  ordenadores de  42 no hay espacio suficiente, hay que redirigir el caché.
 
 ```bash
 export HF_HOME=/sgoinfre/students/<tulogin>/.cache/huggingface
@@ -151,7 +151,7 @@ Ejemplo de salida para los prompts de prueba:
 
 Para probar el añadido extra de la generación de booleanos, basta con añadir en functions_definition.json:
 
-```  
+```json
 {
     "name": "fn_set_debug",
     "description": "Enable or disable debug mode.",
