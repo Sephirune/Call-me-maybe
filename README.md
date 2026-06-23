@@ -152,7 +152,7 @@ Ejemplo de salida para los prompts de prueba:
 Para probar el añadido extra de la generación de booleanos, basta con añadir en functions_definition.json:
 
 ```  
-	{
+{
     "name": "fn_set_debug",
     "description": "Enable or disable debug mode.",
     "parameters": {
